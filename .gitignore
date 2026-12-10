@@ -1,3 +1,5 @@
 .venv/
 venv/
 *.png
+.DS_Store
+*.pyc
