@@ -1,0 +1,223 @@
+{
+  "scale_framework_version": "1.0",
+  "project": "Tamil Culture Image and Video Prompt Pack - SCALE Framework",
+  "scale_legend": {
+    "Subject": "Who or what is the main focus",
+    "Composition": "Framing, lens, layout, camera movement, aspect ratio",
+    "Action": "What is happening, including shot sequence for video",
+    "Background": "Supporting visual elements behind or around the subject",
+    "Location": "Specific place or environment",
+    "Esthetic": "Style, lighting, color grading, mood, audio for video, quality rules"
+  },
+  "usage_notes": [
+    "Replace [ASPECT_RATIO] with 16:9, 9:16, or 4:5 as needed.",
+    "Use the negative_prompt for every generation.",
+    "Keep prompts culturally respectful and avoid mixing Tamil culture with unrelated South Asian stereotypes.",
+    "Tamil culture is diverse across regions, communities, and generations. Verify details for authenticity.",
+    "Avoid generated text, logos, watermarks, political symbols, and distorted hands or faces."
+  ],
+  "global_style_guide": {
+    "style": "Cinematic editorial photography and documentary film, photorealistic, natural skin tones, authentic Tamil textiles and architecture, warm natural light, respectful representation, high detail, no exoticization.",
+    "common_negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+  },
+  "image_prompts": [
+    {
+      "id": "IMG_01",
+      "title": "Master Hero Image - Core Tamil Culture",
+      "scale": {
+        "Subject": "A multigenerational Tamil family in authentic traditional attire: elders in veshti and silk saree, young adults in modern Tamil fashion, child in traditional dress, jasmine flowers, subtle vibhuti and kumkum where appropriate.",
+        "Composition": "Wide cinematic editorial composition, balanced foreground, midground, and background, rule of thirds, 35mm lens look, deep but readable depth of field, [ASPECT_RATIO].",
+        "Action": "Family walking together through a heritage Tamil streetscape, smiling naturally, sharing a moment of celebration.",
+        "Background": "Dravidian temple gopuram in soft focus, kolam on the ground, banana-leaf meal preparation, silk textiles, brass lamps, Tamil Nadu street architecture.",
+        "Location": "Heritage town street in Tamil Nadu near a temple, early morning golden light.",
+        "Esthetic": "Warm documentary-editorial photography, natural colors, authentic textures, respectful and dignified, premium magazine quality, soft golden-hour sunlight, gentle rim light, natural skin tones."
+      },
+      "prompt": "Cinematic editorial photograph celebrating core Tamil culture: a multigenerational Tamil family in authentic traditional attire, elders in veshti and silk saree, young adults in modern Tamil fashion, a child in traditional dress, jasmine flowers, subtle vibhuti and kumkum where appropriate. Wide balanced composition, rule of thirds, 35mm lens look. They are walking together through a heritage Tamil streetscape, smiling naturally and sharing a celebratory moment. Background includes a Dravidian temple gopuram in soft focus, kolam on the ground, banana-leaf meal preparation, silk textiles, brass lamps, and Tamil Nadu street architecture. Location: heritage town street in Tamil Nadu near a temple, early morning golden light. Aesthetic: warm documentary-editorial photography, natural colors, authentic textures, respectful and dignified, premium magazine quality. Soft golden-hour sunlight, gentle rim light, 35mm, f/2.8, natural skin tones, [ASPECT_RATIO].",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "IMG_02",
+      "title": "Pongal Festival Image",
+      "scale": {
+        "Subject": "A Tamil family in rural Tamil Nadu, women in silk sarees and men in veshti, gathered around a decorated Pongal clay pot overflowing with boiling rice and jaggery.",
+        "Composition": "Medium-wide documentary shot, rule of thirds, 50mm lens, shallow depth of field, [ASPECT_RATIO].",
+        "Action": "Family celebrating Pongal around the boiling pot, natural smiles, respectful festive interaction.",
+        "Background": "Sugarcane stalks, turmeric plants, banana leaves, marigold garlands, colorful kolam in the courtyard, smoke from the hearth, authentic village home.",
+        "Location": "Rural Tamil Nadu village courtyard during Pongal festival, morning sunlight.",
+        "Esthetic": "Photorealistic documentary photography, warm natural color grading, authentic textures, respectful festive atmosphere, editorial quality."
+      },
+      "prompt": "Photorealistic documentary image of Pongal festival in rural Tamil Nadu. A family gathered around a decorated clay pot overflowing with boiling rice and jaggery, sugarcane stalks, turmeric plants, banana leaves, marigold garlands, and a colorful kolam in the courtyard. Women in silk sarees and men in veshti, natural smiles, respectful festive atmosphere. Morning sunlight, smoke from the hearth, authentic village home background. Composition: medium-wide shot, rule of thirds, 50mm lens, shallow depth of field. Warm natural color grading, editorial photography, [ASPECT_RATIO].",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "IMG_03",
+      "title": "Bharatanatyam Dancer Image",
+      "scale": {
+        "Subject": "A Bharatanatyam dancer in authentic costume with temple jewelry, silk dance attire, precise hand mudra, expressive face, balanced dance posture.",
+        "Composition": "Full-body vertical frame, dynamic symmetry, 85mm lens, shallow depth of field, [ASPECT_RATIO].",
+        "Action": "Dancer performing a precise Bharatanatyam pose in a temple courtyard with expressive mudra and controlled stance.",
+        "Background": "Stone temple pillars, brass lamps, soft evening light, subtle kolam.",
+        "Location": "Traditional Tamil Nadu temple courtyard, evening.",
+        "Esthetic": "Respectful classical Indian dance photography, natural skin tones, rich silk textures, warm temple lighting, cinematic editorial quality, no text or logos."
+      },
+      "prompt": "Cinematic editorial photograph of a Bharatanatyam dancer performing in a traditional Tamil Nadu temple courtyard. Authentic Bharatanatyam costume with temple jewelry, silk dance attire, precise hand mudra, expressive face, balanced dance posture. Background: stone temple pillars, brass lamps, soft evening light, subtle kolam. Composition: full-body vertical frame, dynamic symmetry, 85mm lens, shallow depth of field. Aesthetic: respectful classical Indian dance photography, natural skin tones, rich silk textures, warm temple lighting, no text or logos, [ASPECT_RATIO].",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "IMG_04",
+      "title": "Temple, Kolam, and Morning Ritual Image",
+      "scale": {
+        "Subject": "A woman in a traditional silk saree drawing a precise white kolam with rice flour on a temple threshold, brass lamp with warm flame nearby.",
+        "Composition": "Low-angle wide shot, leading lines from kolam to temple tower, 24mm lens, deep depth of field, [ASPECT_RATIO].",
+        "Action": "Woman carefully drawing a kolam during early morning temple ritual.",
+        "Background": "Fresh jasmine and banana leaves, Dravidian gopuram rising in the background, authentic stone texture, soft mist.",
+        "Location": "Tamil temple entrance in Tamil Nadu, early morning sunrise.",
+        "Esthetic": "Photorealistic documentary-editorial style, natural colors, calm and respectful atmosphere, soft sunrise light, warm brass tones."
+      },
+      "prompt": "Photorealistic early-morning image of a Tamil temple entrance in Tamil Nadu. A woman in a traditional silk saree drawing a precise white kolam with rice flour on the threshold, brass lamp with warm flame, fresh jasmine and banana leaves, Dravidian gopuram rising in the background. Soft sunrise light, mist, authentic stone texture, calm and respectful atmosphere. Composition: low-angle wide shot, leading lines from kolam to temple tower, 24mm lens, deep depth of field. Documentary-editorial style, natural colors, [ASPECT_RATIO].",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "IMG_05",
+      "title": "Tamil Cuisine - Banana Leaf Meal Image",
+      "scale": {
+        "Subject": "An authentic Tamil banana-leaf meal with rice, sambar, rasam, poriyal, kootu, appalam, pickle, curd, and payasam in small brass vessels, with a Tamil host serving with care.",
+        "Composition": "Overhead three-quarter angle, rich texture, 50mm lens, shallow depth of field, [ASPECT_RATIO].",
+        "Action": "Host serving an authentic banana-leaf meal with natural hands and careful presentation.",
+        "Background": "Traditional home dining space with brass lamps, woven mats, warm natural window light.",
+        "Location": "Tamil home dining space, daytime.",
+        "Esthetic": "Authentic documentary food editorial, warm natural light, rich food textures, natural skin tones, no text, no logos."
+      },
+      "prompt": "High-end food photography of an authentic Tamil banana-leaf meal: rice, sambar, rasam, poriyal, kootu, appalam, pickle, curd, payasam in small brass vessels, served on a fresh banana leaf. A Tamil family or host serving with care, hands visible and natural, traditional home dining space with brass lamps and woven mats. Composition: overhead three-quarter angle, rich texture, warm natural window light, 50mm lens, shallow depth of field. Aesthetic: authentic documentary food editorial, no text, no logos, [ASPECT_RATIO].",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "IMG_06",
+      "title": "Carnatic Music Ensemble Image",
+      "scale": {
+        "Subject": "A Carnatic music ensemble with vocalist, veena, mridangam, violin, and tambura, musicians in traditional Tamil attire, expressive performance.",
+        "Composition": "Medium-wide ensemble shot, balanced triangular grouping, 50mm lens, shallow depth of field, [ASPECT_RATIO].",
+        "Action": "Musicians performing a respectful Carnatic concert with expressive focus and coordinated ensemble presence.",
+        "Background": "Warm wooden hall, brass lamps, simple floral garlands, soft stage lighting.",
+        "Location": "Traditional Tamil cultural hall, concert setting.",
+        "Esthetic": "Premium cultural documentary photography, natural skin tones, rich wood and silk textures, warm stage light, no text or logos."
+      },
+      "prompt": "Cinematic documentary photograph of a Carnatic music ensemble performing in a traditional Tamil cultural hall. Vocalist, veena, mridangam, violin, and tambura, musicians in traditional Tamil attire, expressive performance, respectful concert atmosphere. Background: warm wooden hall, brass lamps, simple floral garlands, soft stage lighting. Composition: medium-wide ensemble shot, balanced triangular grouping, 50mm lens, shallow depth of field. Aesthetic: premium cultural documentary photography, natural skin tones, rich wood and silk textures, [ASPECT_RATIO].",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "IMG_07",
+      "title": "Chettinad Heritage and Weaving Image",
+      "scale": {
+        "Subject": "A Tamil weaver working on a traditional handloom silk saree in a Chettinad-style heritage courtyard, dignified craftsperson portrait.",
+        "Composition": "Wide environmental portrait, layered depth, 35mm lens, natural color grading, [ASPECT_RATIO].",
+        "Action": "Weaver working carefully on a traditional handloom silk saree.",
+        "Background": "Chettinad-style heritage house courtyard with carved wooden pillars, Athangudi-style patterned floor tiles, brass vessels.",
+        "Location": "Chettinad heritage home courtyard in Tamil Nadu, warm afternoon.",
+        "Esthetic": "Cultural heritage documentary, photorealistic editorial, warm afternoon light through courtyard, authentic textures, no text, no logos."
+      },
+      "prompt": "Photorealistic editorial image of Tamil heritage and craft: a Chettinad-style heritage house courtyard with carved wooden pillars, Athangudi-style patterned floor tiles, brass vessels, and a Tamil weaver working on a traditional handloom silk saree in the background. Warm afternoon light through the courtyard, authentic textures, dignified craftsperson portrait. Composition: wide environmental portrait, layered depth, 35mm lens, natural color grading. Aesthetic: cultural heritage documentary, no text, no logos, [ASPECT_RATIO].",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    }
+  ],
+  "video_prompts": [
+    {
+      "id": "VID_01",
+      "title": "Master 15-Second Tamil Culture Montage",
+      "scale": {
+        "Subject": "Core Tamil culture montage subjects: Dravidian temple gopuram, woman drawing kolam, Bharatanatyam dancer, Tamil family serving banana-leaf meal, Carnatic musicians with veena and mridangam.",
+        "Composition": "15-second cinematic documentary montage, 16:9, 24fps, five shots: slow aerial push-in, gentle handheld close-up, slow circular camera move, slow dolly, slow push-out.",
+        "Action": "Shot 1 (0-3s): sunrise over temple gopuram. Shot 2 (3-6s): woman draws white kolam with rice flour beside glowing brass lamp. Shot 3 (6-9s): Bharatanatyam dancer performs precise mudra in temple courtyard. Shot 4 (9-12s): family serves banana-leaf meal with candid smiles. Shot 5 (12-15s): Carnatic musicians perform with veena and mridangam.",
+        "Background": "Tamil Nadu temple architecture, brass lamps, kolam, silk textiles, banana-leaf meal, warm wooden concert hall, natural festival atmosphere.",
+        "Location": "Tamil Nadu temple, heritage courtyard, Tamil home dining space, traditional cultural hall.",
+        "Esthetic": "Photorealistic respectful documentary film, natural skin tones, authentic Tamil textiles and architecture, warm golden color grading. Audio: ambient temple bells, gentle veena and mridangam, natural festival atmosphere, no copyrighted music. No text, no logos, no watermarks, no flicker, no morphing."
+      },
+      "prompt": "Create a 15-second cinematic documentary video montage celebrating core Tamil culture, 16:9, 24fps, photorealistic, respectful and authentic. Shot 1 (0-3s): sunrise over a Dravidian temple gopuram in Tamil Nadu, soft mist, slow aerial push-in. Shot 2 (3-6s): close-up of a woman drawing a white kolam with rice flour, brass lamp glowing, gentle handheld motion. Shot 3 (6-9s): Bharatanatyam dancer performing a precise mudra in a temple courtyard, slow circular camera move, silk costume and temple jewelry. Shot 4 (9-12s): family serving an authentic banana-leaf meal, warm natural light, candid smiles, slow dolly. Shot 5 (12-15s): Carnatic musicians performing with veena and mridangam, warm stage light, slow push-out. Natural skin tones, authentic Tamil textiles and architecture, warm golden color grading. Audio: ambient temple bells, gentle veena and mridangam, natural festival atmosphere, no copyrighted music. No text, no logos, no watermarks, no flicker, no morphing.",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "VID_02",
+      "title": "Pongal Festival Video",
+      "scale": {
+        "Subject": "A Tamil family in veshti and silk saree celebrating Pongal around a decorated clay pot boiling with rice and jaggery.",
+        "Composition": "8-second cinematic video, 16:9, 24fps, slow handheld push-in from kolam to the pot, then gentle pan to the family.",
+        "Action": "Decorated clay pot boils over, family smiles and celebrates Pongal, natural festive movement.",
+        "Background": "Sugarcane stalks, turmeric plants, colorful kolam on courtyard floor, morning sunlight, soft smoke, authentic rural home.",
+        "Location": "Rural Tamil Nadu village courtyard during Pongal festival.",
+        "Esthetic": "Photorealistic respectful documentary style, warm morning sunlight, natural shadows, authentic textures. Audio: gentle festival ambience, birds, bubbling pot, no copyrighted music. No text, no logos, no flicker."
+      },
+      "prompt": "Create an 8-second cinematic video of Pongal festival in rural Tamil Nadu, 16:9, 24fps, photorealistic. A decorated clay pot boils over with rice and jaggery, sugarcane stalks and turmeric plants in the foreground, a colorful kolam on the courtyard floor, family in veshti and silk saree smiling and celebrating. Camera: slow handheld push-in from kolam to the pot, then gentle pan to the family. Lighting: warm morning sunlight, soft smoke, natural shadows. Audio: gentle festival ambience, birds, bubbling pot, no copyrighted music. Respectful documentary style, authentic textures, no text, no logos, no flicker.",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "VID_03",
+      "title": "Bharatanatyam Performance Video",
+      "scale": {
+        "Subject": "A Bharatanatyam dancer in authentic costume with temple jewelry, precise hand mudra, expressive eyes, balanced dance posture.",
+        "Composition": "10-second cinematic video, 16:9, 24fps, slow orbiting medium-full shot, subtle push-in on hand gesture, stable gimbal movement.",
+        "Action": "Dancer performs a Bharatanatyam sequence in a temple courtyard with controlled movement and expressive gesture.",
+        "Background": "Stone pillars, brass lamps, soft evening light, gentle bokeh.",
+        "Location": "Tamil Nadu temple courtyard, evening.",
+        "Esthetic": "Photorealistic respectful classical dance film, natural skin tones, rich silk textures, warm temple lighting. Audio: original Carnatic-inspired instrumental with mridangam and veena, natural courtyard ambience. No text, no logos, no morphing, no distorted hands."
+      },
+      "prompt": "Create a 10-second cinematic video of a Bharatanatyam dancer performing in a Tamil Nadu temple courtyard, 16:9, 24fps, photorealistic. Authentic costume, temple jewelry, precise hand mudra, expressive eyes, balanced dance posture. Camera: slow orbiting medium-full shot, subtle push-in on hand gesture, stable gimbal movement. Background: stone pillars, brass lamps, soft evening light, gentle bokeh. Audio: original Carnatic-inspired instrumental with mridangam and veena, natural courtyard ambience. No text, no logos, no morphing, no distorted hands.",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "VID_04",
+      "title": "Temple Morning and Kolam Video",
+      "scale": {
+        "Subject": "A woman in a silk saree drawing a precise white kolam with rice flour on a temple threshold, brass lamp flickering warmly.",
+        "Composition": "6-second cinematic video, 16:9, 24fps, low-angle slow dolly forward along the kolam toward the temple tower.",
+        "Action": "Woman draws kolam during early morning temple ritual, brass lamp flickers, jasmine and banana leaves nearby.",
+        "Background": "Dravidian gopuram in the background, soft sunrise, light mist, authentic temple stone.",
+        "Location": "Early morning Tamil temple entrance in Tamil Nadu.",
+        "Esthetic": "Photorealistic respectful documentary film, warm natural tones, soft sunrise light. Audio: distant temple bell, morning birds, soft ambient sound. No text, no logos, no flicker."
+      },
+      "prompt": "Create a 6-second cinematic video of an early morning Tamil temple entrance, 16:9, 24fps, photorealistic. A woman in a silk saree draws a precise white kolam with rice flour on the threshold, brass lamp flickers warmly, jasmine flowers and banana leaves nearby, Dravidian gopuram in the background. Camera: low-angle slow dolly forward along the kolam toward the temple tower. Lighting: soft sunrise, light mist, warm natural tones. Audio: distant temple bell, morning birds, soft ambient sound. Respectful, authentic, no text, no logos, no flicker.",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "VID_05",
+      "title": "Tamil Cuisine Video",
+      "scale": {
+        "Subject": "An authentic Tamil banana-leaf meal with rice, sambar, rasam, poriyal, appalam, pickle, curd, and payasam in brass vessels, with a host serving with care.",
+        "Composition": "8-second cinematic food video, 16:9, 24fps, slow overhead slide, then gentle tilt to a smiling family member.",
+        "Action": "Host serves the banana-leaf meal with natural hands, family member smiles, food textures visible.",
+        "Background": "Warm home dining space with brass lamps, banana leaf, brass vessels, natural window light.",
+        "Location": "Tamil home dining space, daytime.",
+        "Esthetic": "Photorealistic food editorial film, warm natural window light, rich food textures, natural skin tones. Audio: gentle serving sounds, soft Carnatic-inspired background, no copyrighted music. No text, no logos, no morphing."
+      },
+      "prompt": "Create an 8-second cinematic food video of an authentic Tamil banana-leaf meal, 16:9, 24fps, photorealistic. Overhead and three-quarter shots of rice, sambar, rasam, poriyal, appalam, pickle, curd, and payasam served on a fresh banana leaf in brass vessels. A host serves with care, natural hands, warm home dining space with brass lamps. Camera: slow overhead slide, then gentle tilt to a smiling family member. Lighting: warm natural window light, rich food textures. Audio: gentle serving sounds, soft Carnatic-inspired background, no copyrighted music. No text, no logos, no morphing.",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "VID_06",
+      "title": "Carnatic Music Ensemble Video",
+      "scale": {
+        "Subject": "A Carnatic music ensemble with vocalist, veena, mridangam, violin, and tambura, musicians in traditional Tamil attire, expressive performance.",
+        "Composition": "10-second cinematic video, 16:9, 24fps, slow dolly across the ensemble, gentle focus pull from veena to vocalist.",
+        "Action": "Musicians perform a coordinated Carnatic concert with expressive focus and traditional ensemble presence.",
+        "Background": "Warm wooden hall with brass lamps and simple floral garlands.",
+        "Location": "Traditional Tamil cultural hall, concert setting.",
+        "Esthetic": "Photorealistic cultural documentary film, soft warm stage light, natural skin tones. Audio: original Carnatic-inspired instrumental performance, natural hall ambience, no copyrighted music. No text, no logos, no flicker, no distorted hands."
+      },
+      "prompt": "Create a 10-second cinematic video of a Carnatic music ensemble performing in a traditional Tamil cultural hall, 16:9, 24fps, photorealistic. Vocalist, veena, mridangam, violin, and tambura, musicians in traditional Tamil attire, expressive performance, warm wooden hall with brass lamps and simple floral garlands. Camera: slow dolly across the ensemble, gentle focus pull from veena to vocalist. Lighting: soft warm stage light, natural skin tones. Audio: original Carnatic-inspired instrumental performance, natural hall ambience, no copyrighted music. No text, no logos, no flicker, no distorted hands.",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    },
+    {
+      "id": "VID_07",
+      "title": "Chettinad Heritage and Handloom Video",
+      "scale": {
+        "Subject": "A Tamil weaver working on a traditional handloom silk saree in a Chettinad-style courtyard with carved wooden pillars and brass vessels.",
+        "Composition": "10-second cinematic video, 16:9, 24fps, slow steadicam move through the courtyard, then close-up of the weaver's hands and silk threads, gentle focus pull.",
+        "Action": "Weaver works on traditional handloom silk saree, hands move carefully through silk threads, camera reveals courtyard.",
+        "Background": "Chettinad-style courtyard, carved wooden pillars, patterned floor tiles, brass vessels, warm afternoon sunlight and natural shadows.",
+        "Location": "Chettinad heritage home courtyard in Tamil Nadu, afternoon.",
+        "Esthetic": "Photorealistic respectful documentary film, warm afternoon light, natural shadows, authentic textures. Audio: soft loom sounds, distant birds, gentle ambient music, no copyrighted music. No text, no logos, no flicker."
+      },
+      "prompt": "Create a 10-second cinematic video of Tamil heritage and craft, 16:9, 24fps, photorealistic. A Chettinad-style courtyard with carved wooden pillars and patterned floor tiles, brass vessels, and a Tamil weaver working on a traditional handloom silk saree. Camera: slow steadicam move through the courtyard, then close-up of the weaver's hands and silk threads, gentle focus pull. Lighting: warm afternoon sunlight through the courtyard, natural shadows. Audio: soft loom sounds, distant birds, gentle ambient music, no copyrighted music. Respectful documentary style, no text, no logos, no flicker.",
+      "negative_prompt": "text, letters, logo, watermark, signature, distorted hands, extra fingers, deformed face, unrealistic anatomy, flicker, morphing, duplicate people, low resolution, oversaturated, cartoon, anime, cultural mixing, inappropriate religious depiction, political symbols, offensive stereotypes"
+    }
+  ]
+}
