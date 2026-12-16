@@ -54,3 +54,12 @@ tzdata==2026.6
 urllib3==2.8.0
 uvicorn==0.56.0
 websockets==17.4
+langchain
+langchain-core
+langchain-community
+langchain-huggingface
+sentence-transformers
+faiss-cpu
+numpy
+langchain-openai
+langsmith
