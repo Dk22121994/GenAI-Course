@@ -12,7 +12,7 @@ def main() -> None:
             "OPENAI_API_KEY is not set. Export it in your shell or add it to .env."
         )
 
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=1)
+    llm = ChatOpenAI(model="gpt-4o-mini")
 
     prompt = (
         "Give me exactly 5 healthy breakfast ideas (high fiber, lean protein, "
