@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#FF6B6B"          # Warm coral-red buttons & accents
+backgroundColor = "#FFFBF5"       # Soft warm cream background
+secondaryBackgroundColor = "#FFEFE2"  # Light peach sidebar & input accents
+textColor = "#2D3436"             # Crisp dark charcoal text
+font = "sans serif"
