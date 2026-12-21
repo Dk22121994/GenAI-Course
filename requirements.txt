@@ -63,3 +63,5 @@ faiss-cpu
 numpy
 langchain-openai
 langsmith
+neo4j
+langchain-neo4j
