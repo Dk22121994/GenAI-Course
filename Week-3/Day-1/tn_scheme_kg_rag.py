@@ -13,7 +13,6 @@ import time
 from collections import Counter
 from urllib.parse import urljoin
 
-import networkx as nx
 import requests
 from bs4 import BeautifulSoup
 from dotenv import load_dotenv
@@ -184,26 +183,8 @@ for t in triples[:5]:
 # 5. GRAPH STORE
 # --------------------------------------------------
 
-# 5a. NetworkX: an in-memory graph in Python. Good for quick checks,
-#     no database needed, but it is gone when the script ends.
-G = nx.DiGraph()
-for scheme_name, relationship, label, entity in triples:
-    G.add_node(scheme_name, label="Scheme")
-    G.add_node(entity, label=label)
-    G.add_edge(scheme_name, entity, relationship=relationship)
-
-print(f"\nNetworkX graph: {G.number_of_nodes()} nodes, {G.number_of_edges()} edges")
-# in_degree = how many schemes point at an entity
-popular = sorted(
-    (n for n, d in G.nodes(data=True) if d["label"] != "Scheme"),
-    key=G.in_degree, reverse=True,
-)[:5]
-print("Most connected entities:")
-for n in popular:
-    print(f"  {n} ({G.nodes[n]['label']}): {G.in_degree(n)} schemes")
-
-# 5b. Neo4j: the same graph saved in a real database (Aura).
-#     MERGE = create it only if it doesn't exist, so rerunning is safe.
+# Neo4j: the graph saved in a real database (Aura).
+# MERGE = create it only if it doesn't exist, so rerunning is safe.
 
 with driver.session() as session:
     # One Scheme node per name
