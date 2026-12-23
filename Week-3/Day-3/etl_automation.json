@@ -1,0 +1,750 @@
+{
+  "name": "ETL AI AUTOMATION",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        768
+      ],
+      "id": "bf50e487-bace-4487-ab29-9d97b23bff7b",
+      "name": "Start"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "https://drive.google.com/file/d/1IfoCsv6IiHbbK5Lo6cS8vxaEXn4IQTkz/view?usp=drive_link",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -240,
+        768
+      ],
+      "id": "e21bf00c-3aff-49e4-a5ab-0c6d5c3cf973",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "plIii0wWBlh3qhDi",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        672
+      ],
+      "id": "3d0fd605-3932-4791-9259-00d2b0531508",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1904,
+        576
+      ],
+      "id": "5ba39dcc-2938-4e8d-a25d-773fdc4dce2e",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "# Context\nYou are a data cleaning assistant in an ETL pipeline.\nYou receive student enrollment rows as a JSON array.\nWhitespace and letter case are already cleaned.\n\n# Rules\nApply these in order:\n1. Remove rows where Email is empty or invalid. A valid email has text before the @, and a domain with a dot after it. \"manojk@gmail\" and \"ravikumar@\" are invalid.\n2. Remove rows where Fee_Paid is not \"Yes\".\n3. Remove duplicates. Rows with the same Email are duplicates. Keep only the first one.\n4. Change Course to exactly one of: Python, Machine Learning, Data Science, Unknown. \"ML\" means Machine Learning.\n5. Do not change any other value. Do not invent rows or fill in missing values. Keep the original order.\n\n# Output format\nReturn only valid JSON, with no explanation and no markdown:\n{\"students\": [{\"Student_ID\": \"\", \"Name\": \"\", \"Email\": \"\", \"Phone\": \"\", \"Course\": \"\", \"Fee_Paid\": \"\", \"City\": \"\", \"Enrolled_Date\": \"\"}]}"
+            },
+            {
+              "content": "=Clean these rows:\n{{ JSON.stringify($json.data) }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        1104,
+        480
+      ],
+      "id": "791fab47-cf4d-4b17-a0a3-177fb80b4f2e",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "4sL0B5zYRcJescQX",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const reply = $input.first().json;\nconst content = reply.output?.[0]?.content?.[0]?.text ?? reply.message?.content;\nconst result = typeof content === 'string'\n  ? JSON.parse(content.replace(/```json|```/g, '').trim())\n  : content;\n\nreturn result.students.map((student) => ({ json: student }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        480
+      ],
+      "id": "edb74ea0-6bce-4d52-a5b1-9a433af80018",
+      "name": "Split Records"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        656,
+        672
+      ],
+      "id": "8d4c149b-1cd5-4998-a297-2233a7cabf18",
+      "name": "All records to single list"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1c0b3b94-dee0-4e7b-8a20-bef4f75b8b6e",
+              "leftValue": "={{ $binary.data.fileName }}",
+              "rightValue": ".csv",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -16,
+        768
+      ],
+      "id": "4622abcb-7b99-4179-9e69-d655dce892f2",
+      "name": "If .CSV"
+    },
+    {
+      "parameters": {
+        "jsCode": "const tidy = (value) => String(value || '').trim().replace(/\\s+/g, ' ');\nconst titleCase = (text) => text.toLowerCase().replace(/\\b\\w/g, (c) => c.toUpperCase());\n\nreturn $input.all().map((item) => ({\n  json: {\n    Student_ID: tidy(item.json.Student_ID),\n    Name: titleCase(tidy(item.json.Name)),\n    Email: tidy(item.json.Email).toLowerCase(),\n    Phone: tidy(item.json.Phone),\n    Course: tidy(item.json.Course),\n    Fee_Paid: titleCase(tidy(item.json.Fee_Paid)),\n    City: titleCase(tidy(item.json.City)) || 'Unknown',\n    Enrolled_Date: tidy(item.json.Enrolled_Date),\n  },\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        672
+      ],
+      "id": "a502fbad-d696-4bb8-a8a2-97631184d21a",
+      "name": "Clean Records(Transformer)"
+    },
+    {
+      "parameters": {
+        "errorMessage": "No CSV file found."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        208,
+        864
+      ],
+      "id": "e868d9a5-fd1f-4ec8-aef3-f08454899f26",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "errorMessage": "No rows with emails found"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        672
+      ],
+      "id": "06132a9f-29a5-4294-a15f-ba2310b66304",
+      "name": "Stop and Error1"
+    },
+    {
+      "parameters": {
+        "errorMessage": "OpenAI output failed the checks, so nothing was uploaded"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1904,
+        768
+      ],
+      "id": "481138f4-0508-4403-8a72-2c1e94e5448a",
+      "name": "Stop and Error2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1904,
+        112
+      ],
+      "id": "b21ed933-9172-4b74-853f-2b8b407494e2",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a556ce09-4257-434c-8b7f-60dce9ad60a9",
+              "name": "Group",
+              "value": "Chennai",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2352,
+        144
+      ],
+      "id": "11d928e7-e8ea-4169-b2a0-823b41fea15c",
+      "name": "Group Chennai"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "91e52f01-dd72-4d26-a1ad-035a05467094",
+              "name": "Group",
+              "value": "Others",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2352,
+        336
+      ],
+      "id": "301a910a-4ef7-4a47-af97-40ba5afbc650",
+      "name": "Group Others"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "e610dd56-2919-40b3-8236-a75cb857127c",
+              "leftValue": "={{ $json.City }}",
+              "rightValue": "Chennai",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "0240b5e0-085f-4d5a-9e69-0ade2358ae3c",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2128,
+        64
+      ],
+      "id": "12556cda-16d8-443e-b286-455d8508d3ca",
+      "name": "Is Chennai && Valid Email"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        2352,
+        -128
+      ],
+      "id": "7b0cd0ae-09b6-45c7-8b5d-4413833bad0a",
+      "name": "Convert to File2"
+    },
+    {
+      "parameters": {
+        "name": "students_chennai",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1mpfxjBQJAy8MqDCj1gfLs30hPuL-NYUZ",
+          "mode": "list",
+          "cachedResultName": "ETL Automation",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1mpfxjBQJAy8MqDCj1gfLs30hPuL-NYUZ"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2576,
+        -128
+      ],
+      "id": "9dfbaa88-ae43-407d-b410-825633cccf4c",
+      "name": "Upload Chennai Students CSV",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "plIii0wWBlh3qhDi",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "students_clean.csv",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1mpfxjBQJAy8MqDCj1gfLs30hPuL-NYUZ",
+          "mode": "list",
+          "cachedResultName": "ETL Automation",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1mpfxjBQJAy8MqDCj1gfLs30hPuL-NYUZ"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2128,
+        576
+      ],
+      "id": "d238641d-02f3-4d14-a767-68daaa0550e7",
+      "name": "Upload Cleaned Students CSV",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "plIii0wWBlh3qhDi",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c373fcc4-9895-4aac-ab01-9c73df211ea2",
+              "leftValue": "={{ $input.all().every(i => i.json.Fee_Paid === 'Yes' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(i.json.Email)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "806da539-d8ab-42ee-a5d5-d4ea464427c2",
+              "leftValue": "={{ new Set($input.all().map(i => i.json.Email)).size }}",
+              "rightValue": "={{ $input.all().length }}",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1680,
+        480
+      ],
+      "id": "29287a47-d48e-4773-90f6-9c2da553af26",
+      "name": "If Fees Paid && Valid Email && len(records) > 0"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "032121ad-5d7c-48a0-bdc4-7b755d14a8e8",
+              "leftValue": "={{ $json.Group }}",
+              "rightValue": "Chennai",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        2128,
+        -128
+      ],
+      "id": "3c6960ed-d158-4c6c-b9b8-6536fa109be0",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "63201f78-c21e-4c5f-97d2-f78b49178943",
+              "leftValue": "={{ $json.data.filter(row => row.Email).length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        880,
+        672
+      ],
+      "id": "df55b13c-cf1f-45a4-a565-eebdd950678c",
+      "name": "If unique students count > 0"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "If .CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Clean Records(Transformer)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload Cleaned Students CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Split Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Records": {
+      "main": [
+        [
+          {
+            "node": "If Fees Paid && Valid Email && len(records) > 0",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All records to single list": {
+      "main": [
+        [
+          {
+            "node": "If unique students count > 0",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If .CSV": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Records(Transformer)": {
+      "main": [
+        [
+          {
+            "node": "All records to single list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is Chennai && Valid Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Chennai && Valid Email": {
+      "main": [
+        [
+          {
+            "node": "Group Chennai",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Group Others",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Group Chennai": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File2": {
+      "main": [
+        [
+          {
+            "node": "Upload Chennai Students CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Fees Paid && Valid Email && len(records) > 0": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Group Others": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Convert to File2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If unique students count > 0": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "342bf72d-e337-40f2-a37c-93ebaf3049d7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5a5a3edc0a641959c68240448d9b55162fad0578ba45a314fd45ba56a97ff8e7"
+  },
+  "nodeGroups": [],
+  "id": "JAUPNOaBNn3835vO",
+  "tags": []
+}
