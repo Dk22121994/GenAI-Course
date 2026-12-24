@@ -1,0 +1,199 @@
+{
+  "name": "Google Sheets to Gmail",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1f0c001-0000-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "cachedResultName": "Student Status",
+          "mode": "list",
+          "value": "1R7YIs0O-_MIYazEO4Way6Cp-ujlM_WOMf_MjXNI7McI"
+        },
+        "sheetName": {
+          "__rl": true,
+          "cachedResultName": "Students",
+          "mode": "list",
+          "value": 245569207
+        },
+        "options": {}
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000002",
+      "name": "Get Student Rows",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "alwaysOutputData": true,
+      "position": [
+        224,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HHYzdBRQXHfyIFSn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.Name }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000003",
+      "name": "Has Data?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turn all the sheet rows into one email\nconst rows = $input.all().map(item => item.json);\n\nconst lines = rows.map((row, i) =>\n  `${i + 1}. ${row.Name}\\n   Course: ${row.Course || 'Not given'}\\n   Status: ${row.Status || 'Not given'}`\n);\n\nconst subject = `Student Status Summary: ${rows.length} student${rows.length === 1 ? '' : 's'}`;\n\nconst body = `Hi,\n\nHere is the latest data from the sheet:\n\n${lines.join('\\n\\n')}\n\nRegards,\nYour Automation Bot`;\n\nreturn [{ json: { subject, body } }];"
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000004",
+      "name": "Build Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "dineshkumarsivakumar43@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000005",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        -96
+      ],
+      "webhookId": "fae5102f-0a65-4e10-b715-e4e350b41662",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "X5w09ogpvW5dAO1I",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "a1f0c001-0000-4000-8000-000000000006",
+      "name": "Empty Sheet: Stop",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        672,
+        112
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Build Email": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send Email",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Get Student Rows": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Has Data?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Has Data?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build Email",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Empty Sheet: Stop",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Get Student Rows",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2e419da7-f754-4d73-af37-2729b76ba826",
+  "meta": {
+    "instanceId": "5a5a3edc0a641959c68240448d9b55162fad0578ba45a314fd45ba56a97ff8e7"
+  },
+  "nodeGroups": [],
+  "id": "cnXPqqJlBmeYfOW7",
+  "tags": []
+}
